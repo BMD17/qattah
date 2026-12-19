@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>قطّة | مين يحوّل لمين وكم</title>
+<meta name="description" content="اكتب مين دفع وكم، وتطلع لك أقل التحويلات اللي تصفّي حساب الطلعة. بدون تسجيل.">
+<meta property="og:title" content="قطّة | مين يحوّل لمين وكم">
+<meta property="og:description" content="اكتب مين دفع وكم، وتطلع لك التحويلات جاهزة للقروب. بدون تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:image" content="https://bmd17.github.io/qattah/og.png">
+<meta property="og:url" content="https://bmd17.github.io/qattah/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a3390">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/readex-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lalezar-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>قطّة</h1>
+  <p>اكتب مين دفع وكم، وتعرفون مين يحوّل لمين.</p>
+</header>
+
+<div class="shared" id="shared" hidden>
+  <p>هذي قطّة وصلتك برابط. قطّتك المحفوظة ما تغيّرت.</p>
+  <div><button type="button" id="adopt">احفظها مكان قطّتي</button><button type="button" id="back">ارجع لقطّتي</button></div>
+</div>
+
+<main class="pad">
+  <section class="sheet white" aria-labelledby="h-in">
+    <div class="sheet-head">
+      <h2 id="h-in">مين دفع؟</h2>
+      <button type="button" class="link" id="reset">قطّة جديدة</button>
+    </div>
+    <div class="meta">
+      <label class="field">اسم الطلعة<input id="title" maxlength="50" placeholder="كشتة الثمامة" autocomplete="off"></label>
+      <label class="field">العملة<select id="cur"></select></label>
+    </div>
+    <div class="cols" aria-hidden="true"><span>الاسم</span><span>دفع</span><span>حصته</span></div>
+    <ul class="people" id="people"></ul>
+    <div class="actions">
+      <button type="button" class="add" id="add">أضف شخص</button>
+      <button type="button" class="link" id="example">جرّب بمثال</button>
+    </div>
+    <p class="hint">اللي ما دفع شي، اكتب اسمه واترك المبلغ فاضي.</p>
+  </section>
+
+  <section class="sheet pink" aria-labelledby="h-out">
+    <div class="sheet-head"><h2 id="h-out">مين يحوّل لمين؟</h2></div>
+    <div id="result"></div>
+    <div class="share" id="share" hidden>
+      <button type="button" class="primary" id="wa">أرسلها في الواتساب</button>
+      <button type="button" id="img">صورة السند</button>
+      <button type="button" id="link">انسخ الرابط</button>
+    </div>
+  </section>
+</main>
+
+<footer><p>حسبتك محفوظة في متصفحك فقط. الرابط والصورة والرسالة فيها الأسماء والمبالغ وأرقام الحسابات اللي كتبتها، فأرسلها لربعك بس.</p></footer>
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button" hidden>تراجع</button></div>
+<p class="sr" id="live" aria-live="polite"></p>
+<noscript><p class="noscript">الأداة تحتاج تفعيل JavaScript في المتصفح.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
