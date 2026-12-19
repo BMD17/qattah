@@ -5,20 +5,20 @@ import * as c from '../site/core.js';
 const mk = (rows, cur = 'SAR') => ({ title: '', cur, people: rows.map(([name, paid, w = 2, pay = ''], i) => ({ id: i + 1, name, paid: String(paid), w, pay })) });
 const run = (rows, cur) => { const r = c.compute(mk(rows, cur)); return { ...r, t: r.transfers.map((t) => [r.rows[t.from].name, r.rows[t.to].name, t.amount]) }; };
 
-test('plan example 1: one payer', () => {
+test('example 1: one payer', () => {
   assert.deepEqual(run([['سعد', 300], ['فهد', ''], ['نواف', 0]]).t, [['فهد', 'سعد', 10000], ['نواف', 'سعد', 10000]]);
 });
-test('plan example 2: several payers', () => {
+test('example 2: several payers', () => {
   const r = run([['خالد', 500], ['ماجد', 220], ['تركي', 80], ['بندر', 0]]);
   assert.equal(r.t.length, 3);
   assert.deepEqual(r.rows.map((x) => x.net), [30000, 2000, -12000, -20000]);
 });
-test('plan example 3: odd halala', () => {
+test('example 3: odd halala', () => {
   const r = run([['أمل', 100], ['سارة', 0], ['نورة', 0]]);
   assert.deepEqual(r.rows.map((x) => x.share), [3334, 3333, 3333]);
   assert.deepEqual(r.t.map((x) => x[2]), [3333, 3333]);
 });
-test('plan example 4: weights', () => {
+test('example 4: weights', () => {
   const r = run([['عبدالله', 450, 4], ['راشد', 0, 2], ['عمر', 0, 1]]);
   assert.deepEqual(r.rows.map((x) => x.share), [25714, 12857, 6429]);
 });
